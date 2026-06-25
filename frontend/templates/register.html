@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}Register | AI Attendance{% endblock %}
+{% block page_title %}Student Registration{% endblock %}
+
+{% block content %}
+<div class="main-grid" style="grid-template-columns: 1fr; max-width: 800px; margin: 0 auto;">
+    <div class="glass-panel animate-fade-in" style="padding: 32px;">
+        <div class="panel-header" style="font-size: 1.5rem; justify-content: center; margin-bottom: 32px;">
+            <i class="fa-solid fa-face-viewfinder" style="color: var(--primary);"></i> Register New Identity
+        </div>
+        
+        <!-- Video Feed Container (Hidden by default) -->
+        <div id="register-video-container" style="display: none; width: 100%; border-radius: 8px; overflow: hidden; margin-bottom: 24px; box-shadow: 0 4px 12px rgba(0,0,0,0.5);">
+            <img id="register-video" src="" alt="Registration Video Feed" style="width: 100%; height: auto; display: block;">
+        </div>
+        
+        <form id="register-form">
+            <div class="form-group">
+                <label for="student-name">Full Name</label>
+                <input type="text" id="student-name" class="form-control" placeholder="Enter student name (e.g., Elon Musk)" required>
+            </div>
+            
+            <div style="background: rgba(0,0,0,0.3); padding: 16px; border-radius: 8px; margin-bottom: 24px; font-size: 0.9rem; color: var(--text-muted);">
+                <p><i class="fa-solid fa-info-circle"></i> <strong>Instructions:</strong></p>
+                <ul style="margin-left: 24px; margin-top: 8px;">
+                    <li>Ensure you are in a well-lit area.</li>
+                    <li>Look directly at the camera.</li>
+                    <li>Click start and look at the camera for about 15 seconds.</li>
+                </ul>
+            </div>
+            
+            <button type="submit" id="register-btn" class="btn btn-primary" style="width: 100%; justify-content: center; padding: 16px; font-size: 1.1rem;">
+                <i class="fa-solid fa-camera"></i> Start Registration Capture
+            </button>
+            
+            <div id="register-status" style="text-align: center; margin-top: 16px; font-weight: 500;"></div>
+        </form>
+    </div>
+</div>
+{% endblock %}

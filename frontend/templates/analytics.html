@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block title %}Analytics | AI Attendance{% endblock %}
+{% block page_title %}Analytics & Reports{% endblock %}
+
+{% block content %}
+<div class="main-grid" style="grid-template-columns: 1fr 1fr; margin-bottom: 24px;">
+    <div class="glass-panel animate-fade-in" style="padding: 24px; min-height: 400px;">
+        <div class="panel-header">
+            <i class="fa-solid fa-chart-line" style="color: var(--primary);"></i> Weekly Attendance Trends
+        </div>
+        <div style="position: relative; height: 320px; width: 100%;">
+            <canvas id="weeklyChart"></canvas>
+        </div>
+    </div>
+    
+    <div class="glass-panel animate-fade-in" style="animation-delay: 0.1s; padding: 24px; min-height: 400px;">
+        <div class="panel-header">
+            <i class="fa-solid fa-ranking-star" style="color: var(--success);"></i> Top Attendance Rates
+        </div>
+        <div style="position: relative; height: 320px; width: 100%;">
+            <canvas id="studentChart"></canvas>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AI Face Recognition Attendance System">
+    <title>{% block title %}AI Attendance{% endblock %}</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar glass-panel">
+            <div class="logo">
+                <i class="fa-solid fa-expand"></i>
+                <span>AI Attendance</span>
+            </div>
+            <nav class="nav-links">
+                <a href="/" class="{% if request.url.path == '/' %}active{% endif %}">
+                    <i class="fa-solid fa-border-all"></i> Dashboard
+                </a>
+                <a href="/analytics" class="{% if request.url.path == '/analytics' %}active{% endif %}">
+                    <i class="fa-solid fa-chart-pie"></i> Analytics
+                </a>
+                <a href="/register" class="{% if request.url.path == '/register' %}active{% endif %}">
+                    <i class="fa-solid fa-user-plus"></i> Register
+                </a>
+                <a href="/reports" class="{% if request.url.path == '/reports' %}active{% endif %}">
+                    <i class="fa-solid fa-file-export"></i> Reports
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="topbar">
+                <h1>{% block page_title %}Dashboard{% endblock %}</h1>
+                <div class="time-display" id="clock"></div>
+            </header>
+            
+            <div class="content-area">
+                {% block content %}{% endblock %}
+            </div>
+        </main>
+    </div>
+    
+    <script src="/static/js/app.js"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard | AI Attendance{% endblock %}
+{% block page_title %}Dashboard Overview{% endblock %}
+
+{% block content %}
+<div class="dashboard-grid">
+    <div class="stat-card glass-panel">
+        <div class="stat-header">
+            <span>Total Students</span>
+            <div class="stat-icon blue"><i class="fa-solid fa-users"></i></div>
+        </div>
+        <div class="stat-value" id="stat-total-students">--</div>
+    </div>
+    
+    <div class="stat-card glass-panel">
+        <div class="stat-header">
+            <span>Present Today</span>
+            <div class="stat-icon green"><i class="fa-solid fa-user-check"></i></div>
+        </div>
+        <div class="stat-value" id="stat-present-today">--</div>
+    </div>
+    
+    <div class="stat-card glass-panel">
+        <div class="stat-header">
+            <span>Absent Today</span>
+            <div class="stat-icon red"><i class="fa-solid fa-user-xmark"></i></div>
+        </div>
+        <div class="stat-value" id="stat-absent-today">--</div>
+    </div>
+    
+    <div class="stat-card glass-panel">
+        <div class="stat-header">
+            <span>Unknown Visitors</span>
+            <div class="stat-icon orange"><i class="fa-solid fa-user-secret"></i></div>
+        </div>
+        <div class="stat-value" id="stat-unknown-visitors">--</div>
+    </div>
+</div>
+
+<div class="main-grid">
+    <div class="glass-panel video-container animate-fade-in">
+        <div class="panel-header">
+            <i class="fa-solid fa-camera" style="color: var(--primary);"></i> Live Camera Feed
+        </div>
+        <img src="/video_feed" class="video-feed" alt="Live Video Feed">
+    </div>
+    
+    <div class="glass-panel video-container animate-fade-in" style="animation-delay: 0.1s;">
+        <div class="panel-header">
+            <i class="fa-solid fa-clipboard-user" style="color: var(--success);"></i> Live Attendance
+        </div>
+        <div class="table-container" style="flex: 1; padding: 0; max-height: 480px; overflow-y: auto;">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Date</th>
+                        <th>Time</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="attendance-tbody">
+                    <!-- Populated by JS -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<div class="glass-panel animate-fade-in" style="animation-delay: 0.2s; padding: 20px;">
+    <div class="panel-header">
+        <i class="fa-solid fa-user-secret" style="color: var(--warning);"></i> Unknown Visitors Today
+    </div>
+    <div class="unknown-grid" id="unknown-grid">
+        <!-- Populated by JS -->
+    </div>
+</div>
+{% endblock %}

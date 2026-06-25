@@ -1,0 +1,21 @@
+# Core AI & Computer Vision Libraries
+insightface==0.7.3          # High-performance 2D/3D facial embedding and recognition
+onnxruntime==1.20.0         # CPU/GPU backend for executing InsightFace models
+ultralytics==8.3.0          # YOLOv8 implementation for extremely fast face detection
+supervision==0.24.0         # Computer vision toolkit; used specifically for ByteTrack object tracking
+mediapipe==0.10.14          # Google's ML toolkit used for high-fidelity Face Mesh landmark extraction (Liveness)
+opencv-python==4.10.0.84    # Core library for camera streaming, frame manipulation, and bounding box rendering
+
+# Backend Web Server Libraries
+fastapi==0.115.6            # Modern, fast web framework for building the backend API and handling async video streaming
+uvicorn==0.34.0             # Lightning-fast ASGI server implementation to host the FastAPI application
+jinja2==3.1.5               # Templating engine to render the dynamic HTML front-end pages
+python-multipart==0.0.20    # Required by FastAPI for processing Form data during web registration
+
+# Data & Database Utilities
+pandas==2.2.3               # Data manipulation library used heavily for analytics and CSV/Excel report generation
+openpyxl==3.1.5             # Engine utilized by Pandas to safely write and format Excel (.xlsx) files
+reportlab==4.2.5            # Engine used for programmatically generating PDF attendance reports
+numpy==2.1.2                # Fundamental package for scientific computing; handles raw embedding mathematics
+
+# Note: Python's built-in sqlite3 library is used for all database operations.
